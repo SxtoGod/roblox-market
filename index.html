@@ -67,7 +67,7 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
 .chips button{font:inherit;font-size:13px;border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:99px;padding:3px 11px;cursor:pointer}
 .chips button[aria-pressed=true]{color:var(--ink);background:var(--soft)}
 .pick ul.plain{margin:4px 0 0;padding-left:18px}
-.live{display:block;height:28px;width:auto;margin-top:4px;max-width:100%}.livenote{margin-top:4px}#gtable th:nth-child(2){min-width:250px}@media(max-width:600px){#gtable th:nth-child(2){min-width:0}}
+.pill.warn{background:#fff3e0;color:#8a4b00;font-weight:500;margin-inline-start:6px}.livec{font-size:12px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -95,10 +95,10 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
 <section class="card" id="games">
   <h2>คนเล่นตอนนี้ ในแมพที่ผู้เล่นเทรดไอเท็มกันได้</h2>
   <p class="mut sm" id="gamesNote"></p>
-  <p class="mut sm livenote">ป้ายในตารางกับในผลค้นหาเป็นจำนวนคนเล่นสดจาก Bloxism ซึ่งอัปเดตทุก 15 นาที ถ้าป้ายไม่ขึ้นจะเหลือตัวเลขที่บันทึกไว้ตามวันที่ด้านบน ส่วนราคาและข้อมูลกลุ่ม Facebook อัปเดตตามรอบที่ตั้งไว้</p>
+  <p class="sm" id="livenote" style="margin-top:6px">กำลังดึงจำนวนคนเล่นสดจาก Roblox…</p>
   <div class="bars" id="bars"></div>
   <div class="scroll"><table class="stack" id="gtable">
-    <thead><tr><th>แมพ</th><th>คนเล่น (สด / ที่บันทึกไว้)</th><th>7 วัน</th><th>เฉลี่ย ธ.ค. (เทียบ พ.ย.)</th><th>เทรดยังไง / ขายที่ไหน</th></tr></thead>
+    <thead><tr><th>แมพ</th><th>คนเล่นตอนนี้ (สด)</th><th>7 วัน</th><th>เฉลี่ย ธ.ค. (เทียบ พ.ย.)</th><th>เทรดยังไง / ขายที่ไหน</th></tr></thead>
     <tbody></tbody>
   </table></div>
   <details><summary>แมพที่ยังตรวจไม่ครบ</summary><ul class="plain sm" id="unchecked"></ul></details>
@@ -158,6 +158,8 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
 <section class="card" id="sources">
   <h2>แหล่งข้อมูล</h2>
   <ul class="plain sm" id="srcs"></ul>
+  <h3 style="margin-top:22px">ข้อมูลไหนสด ไหนอัปเดตรายวัน</h3>
+  <dl id="status"></dl>
   <h3 style="margin-top:22px">แหล่งที่อ่านไม่ได้หรือยังไม่ได้อ่าน</h3>
   <ul class="plain sm" id="unread"></ul>
   <p class="note sm mut" id="foot"></p>
@@ -166,14 +168,14 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
 
 <script type="application/json" id="data">
 {
- "asof": "รวบรวมเมื่อ 15 ธ.ค. 2026 เวลา 12:40 น. (เวลาไทย) · จำนวนคนเล่นจากสถิติวันที่ 15 ธ.ค. 04:00 น. เวลาไทย",
+ "asof": "รวบรวมเมื่อ 15 ธ.ค. 2026 เวลา 12:45 น. (เวลาไทย) · จำนวนคนเล่นอ่านจาก Roblox 15 ธ.ค. 12:25 น.",
  "headline": "Anime Pixel Legends คึกสุดทั้งในเกมและในกลุ่มเฟสไทย ส่วน Steal An Egg จะเปิดเทรด 19 ธ.ค.",
  "lede": "สรุปตลาดซื้อขายไอเท็มในแมพ Roblox ที่มีคนเล่นหลักพันขึ้นไป เลือกดูได้สองตลาด: เว็บไซต์ต่างประเทศ (ราคาดอลลาร์) หรือกลุ่ม Facebook ไทย (ราคาบาท) ไม่รวม Blox Fruits, Fisch และ Gamepass ทุกตัวเลขมีวันที่และแหล่ง เป็นงานรวบรวมข้อมูล ไม่ใช่คำแนะนำให้ซื้อหรือขาย",
  "kpis": [
   {
    "l": "แมพเทรดที่คนเล่นมากสุดตอนนี้",
-   "v": "834.9K",
-   "s": "Anime Pixel Legends · +920.8% ใน 7 วัน",
+   "v": "854.8K",
+   "s": "Anime Pixel Legends · +920.8% ใน 7 วัน (Bloxism)",
    "c": "up"
   },
   {
@@ -195,11 +197,11 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
    "c": "up"
   }
  ],
- "gamesNote": "เฉพาะแมพที่มีคนเล่นตอนนี้เกิน 3,000 คนและผู้เล่นเทรดไอเท็มกันได้ (ไม่รวม Blox Fruits และ Fisch) · คนเล่นตอนนี้และการเปลี่ยนแปลง 7 วันจาก Bloxism (14 ธ.ค. 21:00 UTC) · ค่าเฉลี่ย ธ.ค. (ถึง 13 ธ.ค.) เทียบ พ.ย. จาก RoStats · K = พัน",
+ "gamesNote": "คนเล่นตอนนี้อ่านจาก Roblox (ผ่าน roproxy) 15 ธ.ค. 12:25 น. · การเปลี่ยนแปลง 7 วันจาก Bloxism (14 ธ.ค. 21:00 UTC) · ค่าเฉลี่ยเดือน ธ.ค. (ถึง 13 ธ.ค.) เทียบ พ.ย. จาก RoStats · แมพที่เพิ่มใหม่ยังไม่มีตัวเลข 7 วันและค่าเฉลี่ย · K = พัน",
  "games": [
   {
    "n": "Anime Pixel Legends",
-   "now": 834900,
+   "now": 854842,
    "d7": 920.8,
    "avg": "368,447",
    "avgc": null,
@@ -207,7 +209,7 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
   },
   {
    "n": "Steal An Egg",
-   "now": 398100,
+   "now": 567384,
    "d7": -52.0,
    "avg": "696,201",
    "avgc": -12.3,
@@ -215,7 +217,7 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
   },
   {
    "n": "Adopt Me!",
-   "now": 321600,
+   "now": 287692,
    "d7": -68.3,
    "avg": "656,630",
    "avgc": 185.2,
@@ -223,23 +225,23 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
   },
   {
    "n": "Murder Mystery 2",
-   "now": 171000,
+   "now": 109386,
    "d7": 61.7,
    "avg": "146,965",
    "avgc": -27.3,
    "how": "เทรดมีด ปืน Godly และ Chroma · Eldorado, Gameflip, PlayerAuctions (778 ประกาศ)"
   },
   {
-   "n": "Bee Swarm Simulator",
-   "now": 89100,
-   "d7": 48.1,
-   "avg": "64,044",
-   "avgc": 68.3,
-   "how": "เทรด Sticker, Beequip และสกินลูกหมี ต้องมีผึ้ง 20 ตัวและเล่นครบ 8 ชั่วโมง · PlayHub 62 ประกาศ"
+   "n": "Fish It!",
+   "now": 84165,
+   "d7": null,
+   "avg": "–",
+   "avgc": null,
+   "how": "เทรดปลาหายากในเกม (ปุ่ม Trade ด้านซ้ายจอ) · ยังไม่เจอตลาดบนเว็บที่ใหญ่"
   },
   {
    "n": "Steal a Brainrot",
-   "now": 80300,
+   "now": 78489,
    "d7": 33.7,
    "avg": "89,209",
    "avgc": 33.0,
@@ -247,39 +249,47 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
   },
   {
    "n": "Anime Adventures",
-   "now": 75700,
+   "now": 75276,
    "d7": 1.3,
    "avg": "61,680",
    "avgc": -21.4,
    "how": "เทรดยูนิต · บอร์ดเทรด game.guide 233 ประกาศ · PlayerAuctions"
   },
   {
-   "n": "Toilet Tower Defense",
-   "now": 68400,
-   "d7": -5.8,
-   "avg": "67,638",
-   "avgc": 193.1,
-   "how": "เทรดยูนิตและกล่องโดยใช้ Gems เป็นค่ากลาง · บอร์ดเทรด game.guide 6,110 ประกาศ"
-  },
-  {
-   "n": "Pet Simulator 99",
-   "now": 62300,
-   "d7": -74.2,
-   "avg": "146,354",
-   "avgc": 146.1,
-   "how": "Trading Plaza และบูธขาย ผู้เล่นดูราคาจาก RAP · Eldorado"
+   "n": "Bee Swarm Simulator",
+   "now": 74852,
+   "d7": 48.1,
+   "avg": "64,044",
+   "avgc": 68.3,
+   "how": "เทรด Sticker, Beequip และสกินลูกหมี ต้องมีผึ้ง 20 ตัวและเล่นครบ 8 ชั่วโมง · PlayHub 62 ประกาศ"
   },
   {
    "n": "Chop a Tree and Grow an Egg",
-   "now": 49900,
+   "now": 53425,
    "d7": 237.2,
    "avg": "ใหม่",
    "avgc": null,
    "how": "เทรดตัวต่อตัวในเกม แลกสัตว์เลี้ยง ไข่ และไอเท็ม · ยังไม่เจอร้านบนเว็บ"
   },
   {
+   "n": "Pet Simulator 99",
+   "now": 52371,
+   "d7": -74.2,
+   "avg": "146,354",
+   "avgc": 146.1,
+   "how": "Trading Plaza และบูธขาย ผู้เล่นดูราคาจาก RAP · Eldorado"
+  },
+  {
+   "n": "Toilet Tower Defense",
+   "now": 49363,
+   "d7": -5.8,
+   "avg": "67,638",
+   "avgc": 193.1,
+   "how": "เทรดยูนิตและกล่องโดยใช้ Gems เป็นค่ากลาง · บอร์ดเทรด game.guide 6,110 ประกาศ"
+  },
+  {
    "n": "Steal an Anime Pack",
-   "now": 44000,
+   "now": 44416,
    "d7": 21.9,
    "avg": "ใหม่",
    "avgc": null,
@@ -287,7 +297,7 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
   },
   {
    "n": "Anime Crusaders X",
-   "now": 35000,
+   "now": 33055,
    "d7": -57.4,
    "avg": "84,068",
    "avgc": 34.5,
@@ -295,15 +305,23 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
   },
   {
    "n": "Attack on Titan Revolution",
-   "now": 27000,
+   "now": 22554,
    "d7": -20.1,
    "avg": "ไม่ได้อ่าน",
    "avgc": null,
    "how": "เทรดเพิร์ก ชุด ของจากกล่อง ใช้กุญแจเป็นหน่วยค่า · บอร์ดเทรด 107 ประกาศ"
   },
   {
+   "n": "Grow a Garden",
+   "now": 19926,
+   "d7": -33.4,
+   "avg": "ต่ำกว่าอันดับ 50",
+   "avgc": null,
+   "how": "เทรดสัตว์เลี้ยงและผลผลิต · PlayerAuctions"
+  },
+  {
    "n": "Driving Empire",
-   "now": 24200,
+   "now": 19288,
    "d7": -0.7,
    "avg": "28,207",
    "avgc": 8.1,
@@ -311,50 +329,157 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
   },
   {
    "n": "Creatures of Sonaria",
-   "now": 23200,
+   "now": 17854,
    "d7": 14.8,
    "avg": "ไม่ได้อ่าน",
    "avgc": null,
    "how": "เทรดสัตว์ โทเคน และเห็ด (Mush) ใน Trade Realm · Eldorado 1,095 รายการ · บอร์ดเทรด 597 ประกาศ"
   },
   {
-   "n": "Flee the Facility",
-   "now": 22600,
-   "d7": 234.9,
-   "avg": "ไม่ได้อ่าน",
-   "avgc": null,
-   "how": "เทรดค้อนและอัญมณี (ของแต่ง) · บอร์ดเทรด game.guide 5 ประกาศ"
-  },
-  {
-   "n": "Grow a Garden",
-   "now": 15700,
-   "d7": -33.4,
+   "n": "King Legacy",
+   "now": 14829,
+   "d7": -54.7,
    "avg": "ต่ำกว่าอันดับ 50",
    "avgc": null,
-   "how": "เทรดสัตว์เลี้ยงและผลผลิต · PlayerAuctions"
+   "how": "เทรดผลไม้และไอเท็มในเกม · บอร์ดเทรด game.guide 84 ประกาศ"
   },
   {
    "n": "Blade Ball",
-   "now": 14900,
+   "now": 11822,
    "d7": 1.1,
    "avg": "ต่ำกว่าอันดับ 50",
    "avgc": null,
    "how": "เทรดดาบ · PlayerAuctions"
   },
   {
-   "n": "King Legacy",
-   "now": 12900,
-   "d7": -54.7,
-   "avg": "ต่ำกว่าอันดับ 50",
+   "n": "Flee the Facility",
+   "now": 11637,
+   "d7": 234.9,
+   "avg": "ไม่ได้อ่าน",
    "avgc": null,
-   "how": "เทรดผลไม้และไอเท็มในเกม · บอร์ดเทรด game.guide 84 ประกาศ"
+   "how": "เทรดค้อนและอัญมณี (ของแต่ง) · บอร์ดเทรด game.guide 5 ประกาศ"
+  },
+  {
+   "n": "Survive the Killer",
+   "now": 8708,
+   "d7": null,
+   "avg": "–",
+   "avgc": null,
+   "how": "เทรดมีดและตัวละครฆาตกร · ค่าไอเท็มที่อ่านได้เป็นของปี 2024"
+  },
+  {
+   "n": "Bubble Gum Simulator INFINITY",
+   "now": 7278,
+   "d7": null,
+   "avg": "–",
+   "avgc": null,
+   "how": "เทรดสัตว์เลี้ยง · ค่าไอเท็มที่อ่านได้เป็นของ พ.ค. 2025"
+  },
+  {
+   "n": "Murderers VS Sheriffs Duels",
+   "now": 7204,
+   "d7": null,
+   "avg": "–",
+   "avgc": null,
+   "how": "เทรดสกินและชุด Dragonfire · มีร้านบน Eldorado, GameBoost, Z2U"
+  },
+  {
+   "n": "Garden Tower Defense",
+   "now": 5130,
+   "d7": null,
+   "avg": "–",
+   "avgc": null,
+   "how": "เทรดพืชและยูนิต · บอร์ด game.guide ราว 40 ประกาศใหม่ต่อสัปดาห์"
+  },
+  {
+   "n": "Heavyweight Fishing",
+   "now": 4882,
+   "d7": null,
+   "avg": "–",
+   "avgc": null,
+   "how": "เทรดได้ แต่บอร์ด game.guide มีประกาศใหม่แค่ 1 ต่อสัปดาห์"
+  },
+  {
+   "n": "Dragon Adventures",
+   "now": 4650,
+   "d7": null,
+   "avg": "–",
+   "avgc": null,
+   "how": "เทรดมังกร · บอร์ด game.guide ราว 50 ประกาศใหม่ต่อสัปดาห์"
+  },
+  {
+   "n": "Royale High",
+   "now": 4329,
+   "d7": null,
+   "avg": "–",
+   "avgc": null,
+   "how": "เทรดเฮโลและเครื่องแต่งกาย ค่าเป็นเพชร (Diamonds)"
+  },
+  {
+   "n": "Jailbreak",
+   "now": 3948,
+   "d7": null,
+   "avg": "–",
+   "avgc": null,
+   "how": "เทรดรถและสี HyperChrome · Eldorado มีบทความราคา"
+  },
+  {
+   "n": "War Tycoon",
+   "now": 3231,
+   "d7": null,
+   "avg": "–",
+   "avgc": null,
+   "how": "เทรดได้ · บอร์ด game.guide ราว 15 ประกาศใหม่ต่อสัปดาห์"
+  },
+  {
+   "n": "Fruit Battlegrounds",
+   "now": 2818,
+   "d7": null,
+   "avg": "–",
+   "avgc": null,
+   "how": "เทรดผลไม้ · มีเว็บจัดอันดับค่า"
+  },
+  {
+   "n": "Grand Piece Online",
+   "now": 2688,
+   "d7": null,
+   "avg": "–",
+   "avgc": null,
+   "how": "เทรดผลไม้และไอเท็ม · มีขายบน PlayerAuctions"
+  },
+  {
+   "n": "Arm Wrestle Simulator",
+   "now": 2505,
+   "d7": null,
+   "avg": "–",
+   "avgc": null,
+   "how": "เทรดสัตว์เลี้ยง · game.guide มีหน้ารายการค่า"
+  },
+  {
+   "n": "Car Dealership Tycoon",
+   "now": 1816,
+   "d7": null,
+   "avg": "–",
+   "avgc": null,
+   "how": "เทรดรถด้วย Trade Token · ค่าที่อ่านได้เป็นของ เม.ย. 2025"
+  },
+  {
+   "n": "Sorcerer Tower Defense",
+   "now": 1233,
+   "d7": null,
+   "avg": "–",
+   "avgc": null,
+   "how": "เทรดยูนิต · บอร์ด game.guide ราว 390 ประกาศใหม่ต่อสัปดาห์"
   }
  ],
  "unchecked": [
-  "Fish It! (81.7K คน), Sol's RNG (38.2K) และ Dead Rails (33.2K, +88% ใน 7 วัน): คนเล่นเยอะ แต่ยังไม่เจอตลาดซื้อขายไอเท็มที่ชัดเจน",
-  "คนใต้เนทีฟ - Native Southerner (แมพของคนไทย): คนเล่นเฉลี่ย ธ.ค. 25,667 คน อันดับ 50 ของ RoStats แต่ยังไม่เจอการซื้อขายไอเท็ม",
-  "Snipe For Animals (161K คน) และ Throw An Egg Into Space (52K): ยังไม่เจอระบบเทรดระหว่างผู้เล่น ร้านบนเว็บขายแต่ของเติมและ Gamepass",
-  "Jailbreak, Da Hood, Royale High, Grand Piece Online: มีการเทรด แต่ยังยืนยันจำนวนคนเล่นตอนนี้จากแหล่งที่มีวันที่ไม่ได้"
+  "RIVALS (88K คน): ไม่มีหน้าต่างเทรดในเกม ผู้เล่นตกลงกันเองนอกเกม (PropelRC 4 ธ.ค.) จึงไม่ใส่",
+  "Dress To Impress (40K), Sol's RNG (38K), The Forge (9K), 99 Nights in the Forest (127K): ยังไม่เจอหลักฐานชัดว่าผู้เล่นเทรดไอเท็มกันได้",
+  "Blue Lock Rivals (9K): ไม่เจอระบบเทรด",
+  "คนใต้เนทีฟ - Native Southerner (แมพของคนไทย): ยังไม่เจอการซื้อขายไอเท็ม",
+  "Snipe For Animals และ Throw An Egg Into Space: ยังไม่เจอระบบเทรดระหว่างผู้เล่น ร้านบนเว็บขายแต่ของเติมและ Gamepass",
+  "Cameraman Tower Defense: บอร์ดเทรดยังมีประกาศเยอะ แต่เกมปิดปรับปรุงอยู่ จึงไม่ใส่ในตาราง",
+  "Da Hood, Anime Defenders, Anime Last Stand, Type Soul: คนเล่นตอนนี้ต่ำกว่า 3,000 หรือยังไม่ได้ตรวจการเทรด"
  ],
  "pricesNote": {
   "web": "ราคาเป็นดอลลาร์สหรัฐ คือราคาที่ผู้ขายตั้ง ไม่ใช่ราคาที่ขายได้จริง ยกเว้นที่เขียนว่าขายแล้ว · FR = Fly Ride, NFR = Neon Fly Ride, MFR = Mega Neon Fly Ride",
@@ -501,7 +626,8 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
       "p": "เริ่ม $6.87",
       "s": "Eldorado (164 ประกาศ)",
       "u": "https://www.eldorado.gg/harvester-mm2/i/204-2-0",
-      "d": "สำเนาหน้าเว็บ 7 ธ.ค."
+      "d": "สำเนาหน้าเว็บ 7 ธ.ค.",
+      "w": "แหล่งเก่า: สำเนา 7 ธ.ค."
      }
     ]
    },
@@ -595,21 +721,24 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
       "p": "$845",
       "s": "บทความราคาของ Eldorado",
       "u": "https://www.eldorado.gg/blog/roblox-en/pet-simulator-99-values/",
-      "d": "แก้ไข 9 ธ.ค. แต่หน้าเขียนว่าราคามิ.ย."
+      "d": "แก้ไข 9 ธ.ค. แต่หน้าเขียนว่าราคามิ.ย.",
+      "w": "แหล่งเก่า: ราคาเดือน มิ.ย."
      },
      {
       "i": "Gargantuan Santa Paws",
       "p": "$475",
       "s": "บทความราคาของ Eldorado",
       "u": "https://www.eldorado.gg/blog/roblox-en/pet-simulator-99-values/",
-      "d": "แก้ไข 9 ธ.ค."
+      "d": "แก้ไข 9 ธ.ค.",
+      "w": "อาจเก่า: บทความเดียวกับ Nyan Cat"
      },
      {
       "i": "สัตว์ใหม่อีเวนต์ RNG คริสต์มาส",
       "p": "ยังไม่มีราคา",
       "s": "Pro Game Guides",
       "u": "https://progameguides.com/roblox/complete-2026-christmas-rng-event-guide-in-pet-simulator-99-roblox/",
-      "d": "12 ธ.ค."
+      "d": "12 ธ.ค.",
+      "w": "ยังไม่มีราคา"
      }
     ]
    },
@@ -621,14 +750,16 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
       "p": "4.23B Gems",
       "s": "AxeeTech (ค่าจากชุมชน)",
       "u": "https://axeetech.com/toilet-tower-defense-value-list/",
-      "d": "ตรวจ 14 พ.ย."
+      "d": "ตรวจ 14 พ.ย.",
+      "w": "แหล่งเก่า: 14 พ.ย."
      },
      {
       "i": "Telanthric Titan",
       "p": "3.8B Gems",
       "s": "AxeeTech",
       "u": "https://axeetech.com/toilet-tower-defense-value-list/",
-      "d": "ตรวจ 14 พ.ย."
+      "d": "ตรวจ 14 พ.ย.",
+      "w": "แหล่งเก่า: 14 พ.ย."
      },
      {
       "i": "Shiny Titan Abomination",
@@ -673,7 +804,8 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
       "p": "ราว 50M Gems",
       "s": "AxeeTech (จากความเห็นผู้เล่นคนเดียว)",
       "u": "https://axeetech.com/anime-pixel-legends-value-list/",
-      "d": "11 ธ.ค."
+      "d": "11 ธ.ค.",
+      "w": "แหล่งอ่อน: ความเห็นคนเดียว"
      }
     ]
    }
@@ -708,7 +840,8 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
       "p": "฿120",
       "s": "กลุ่มซื้อขาย APL",
       "u": "https://www.facebook.com/groups/5052745138181556",
-      "d": "15 ธ.ค. 10:23–11:38"
+      "d": "15 ธ.ค. 10:23–11:38",
+      "w": "แหล่งอ่อน: โพสต์เดียว"
      },
      {
       "i": "เคียว A",
@@ -776,7 +909,8 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
       "p": "ตัวละ ฿20",
       "s": "กลุ่มซื้อขาย SAB Thailand",
       "u": "https://www.facebook.com/groups/814809313030434",
-      "d": "15 ธ.ค."
+      "d": "15 ธ.ค.",
+      "w": "แหล่งอ่อน: โพสต์เดียว"
      }
     ]
    }
@@ -987,6 +1121,10 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
   {
    "t": "Pro Game Guides: ค่าไอเท็ม Bee Swarm Simulator (17 พ.ค.)",
    "u": "https://progameguides.com/roblox/bee-swarm-simulator-trading-value-list-roblox/"
+  },
+  {
+   "t": "roproxy: จำนวนคนเล่นและการค้นหาเกมของ Roblox (ตัวกลางของชุมชน)",
+   "u": "https://roproxy.com/"
   }
  ],
  "unread": [
@@ -994,9 +1132,10 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
   "จำนวนชิ้นที่ขายออกต่อไอเท็ม: Eldorado, Z2U, PlayHub, Starpets และ PlayerAuctions ไม่แสดง · Gameflip แสดงรายการที่ขายแล้วแต่ไม่บอกจำนวนรวม",
   "กลุ่ม Facebook: โพสต์ส่วนใหญ่เป็นรูปภาพ จึงอ่านราคาได้จากโพสต์ข้อความเท่านั้น · ดีลปิดในแชต ไม่มีตัวเลขว่าขายออกกี่ชิ้น · กลุ่มบางกลุ่มยังไม่ได้เปิดดูหน้าเกี่ยวกับ จึงไม่มีวันสร้าง",
   "LINE OpenChat: อ่านจากภายนอกไม่ได้",
-  "หน้าเกมของ Roblox เอง: ระบบที่ผมใช้เข้าไม่ได้ จึงใช้ตัวเลขจาก Bloxism และ RoStats แทน",
   "Discord ของเว็บค่าไอเท็ม เช่น Supreme Values (MM2): ต้องเข้าเซิร์ฟเวอร์ จึงยังไม่ได้อ่าน",
-  "หน้า Harvester ของ Eldorado ที่อ่านได้เป็นสำเนาวันที่ 7 ธ.ค. และหน้าค่า PS99 ของ Eldorado บอกว่าราคาเป็นของเดือน มิ.ย."
+  "หน้า Harvester ของ Eldorado ที่อ่านได้เป็นสำเนาวันที่ 7 ธ.ค. และหน้าค่า PS99 ของ Eldorado บอกว่าราคาเป็นของเดือน มิ.ย.",
+  "API ของ Roblox เองเปิดจากหน้าเว็บโดยตรงไม่ได้ จึงใช้ roproxy ซึ่งเป็นตัวกลางของชุมชน ไม่ใช่ของ Roblox ถ้า roproxy ล่ม ตัวเลขสดจะไม่ขึ้น",
+  "Pro Game Guides หน้า Royale High และ Bubble Gum Simulator INFINITY: เปิดไม่ได้ (15 ธ.ค.)"
  ],
  "foot": "ราคาทั้งหมดคือราคาที่ผู้ขายตั้งในวันที่ระบุ ไม่ใช่ราคาที่ซื้อขายกันจริง และเปลี่ยนได้ทุกวัน การวิเคราะห์เป็นงานรวบรวมข้อมูล ไม่ใช่คำแนะนำให้ซื้อหรือขาย · เงื่อนไขของ Roblox ไม่อนุญาตให้ขายไอเท็มในเกมแลกเงินจริงนอกแพลตฟอร์ม บัญชีอาจถูกระงับ และการซื้อขายนอกเกมมีการโกงบ่อย",
  "markets": {
@@ -1417,7 +1556,7 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
   "th": "ของที่โพสต์ขายบ่อยในกลุ่ม APL วันนี้"
  },
  "soldNote": {
-  "web": "เว็บต่างประเทศที่อ่านได้ ไม่มีเว็บไหนบอกจำนวนชิ้นที่ขายออกต่อไอเท็ม Gameflip เป็นเว็บเดียวที่ให้เห็นรายการที่ขายแล้ว ด้านล่างคือตัวอย่างหน้าแรกของรายการที่ขายแล้วในหมวด Roblox ไม่ใช่ยอดทั้งหมด · Chroma Sunrise ของ MM2 ขายออกสองรายการ มากกว่าไอเท็มอื่นในตัวอย่างนี้",
+  "web": "เว็บต่างประเทศที่อ่านได้ ไม่มีเว็บไหนบอกจำนวนชิ้นที่ขายออกต่อไอเท็ม Gameflip เป็นเว็บเดียวที่ให้เห็นรายการที่ขายแล้ว ด้านล่างคือตัวอย่างหน้าแรกของรายการที่ขายแล้วในหมวด Roblox ไม่ใช่ยอดทั้งหมด · Chroma Sunrise ของ MM2 ขายออกสองรายการ มากกว่าไอเท็มอื่นในตัวอย่างนี้ · รายการเหล่านี้อ่านจากหน้าขายแล้วของ Gameflip วันที่ 15 ธ.ค. ไม่ได้เก็บลิงก์ของแต่ละรายการไว้",
   "th": "นับจากโพสต์ข้อความ 15 ธ.ค. 10:23–11:38 น. ไอเท็มที่เจอซ้ำบ่อยที่สุดคือ อิจิ นัม ไฟ เคียว S และปืน S (ราคาอยู่ในส่วนราคาไอเท็ม)"
  },
  "sold": {
@@ -1426,31 +1565,36 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
     "g": "Murder Mystery 2",
     "i": "Chroma Sunrise",
     "n": "ขายแล้ว 2 รายการ",
-    "p": "$179.99"
+    "p": "$179.99",
+    "w": "ไม่มีลิงก์รายการ"
    },
    {
     "g": "Adopt Me!",
     "i": "Shadow Dragon FR",
     "n": "ขายแล้ว",
-    "p": "$160.00"
+    "p": "$160.00",
+    "w": "ไม่มีลิงก์รายการ"
    },
    {
     "g": "Adopt Me!",
     "i": "NFR Werewolf",
     "n": "ขายแล้ว",
-    "p": "$24.99"
+    "p": "$24.99",
+    "w": "ไม่มีลิงก์รายการ"
    },
    {
     "g": "Murder Mystery 2",
     "i": "ชุดไอเท็ม MM2",
     "n": "ขายแล้ว",
-    "p": "$9.99"
+    "p": "$9.99",
+    "w": "ไม่มีลิงก์รายการ"
    },
    {
     "g": "ไม่ระบุแมพ",
     "i": "Ocean Set",
     "n": "ขายแล้ว",
-    "p": "$8.95"
+    "p": "$8.95",
+    "w": "ไม่รู้ว่าแมพไหน"
    }
   ],
   "th": [
@@ -1484,7 +1628,7 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
  "gems": [
   {
    "g": "Chop a Tree and Grow an Egg",
-   "now": 49900,
+   "now": 53425,
    "d7": 237.2,
    "tag": "โตเร็วที่สุด ตลาดยังไม่เกิด",
    "how": "เทรดตัวต่อตัวในเกม เดินไปหาผู้เล่นอีกคนแล้วกดเทรด แลกสัตว์เลี้ยง ไข่ และไอเท็มได้ ทั้งสองฝ่ายต้องกดยืนยัน (คู่มือ allthings.how อัปเดต 12 ธ.ค.)",
@@ -1498,7 +1642,7 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
   },
   {
    "g": "Steal an Anime Pack",
-   "now": 44000,
+   "now": 44416,
    "d7": 21.9,
    "tag": "มีร้านบนเว็บและกลุ่มไทยแล้ว",
    "how": "ขโมยแพ็กอนิเมะมาเปิดเป็นยูนิต ยูนิตหายากทำเงินในเกมได้มาก · หน้าวิกิของ game.guide ไม่ได้บอกว่ามีระบบเทรดตรง ร้านบนเว็บส่งยูนิตให้ในเกม",
@@ -1512,7 +1656,7 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
   },
   {
    "g": "Attack on Titan Revolution",
-   "now": 27000,
+   "now": 22554,
    "d7": -20.1,
    "tag": "ราคานิ่ง มีหน่วยวัดชัด",
    "how": "เทรดเพิร์ก ชุด และของจากกล่อง ใช้กุญแจ (Emperor's Key) เป็นหน่วยค่า เช่น Memory Scroll ราว 3–4 กุญแจ",
@@ -1526,7 +1670,7 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
   },
   {
    "g": "Creatures of Sonaria",
-   "now": 23200,
+   "now": 17854,
    "d7": 14.8,
    "tag": "ตลาดเทรดจริงจังที่สุดในกลุ่มนี้",
    "how": "เทรดสัตว์ (ช่องสัตว์), โทเคน และเห็ด (Mush) ใน Trade Realm ผู้เล่นใช้ Mush เป็นเงินกลางของการเทรด",
@@ -1560,7 +1704,8 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
    "upd": "ยังไม่เจอประกาศอัปเดตถัดไป",
    "opp": "แมพใหม่ที่โตเร็วที่สุด และกลุ่มเฟสไทยคึกที่สุด (1,539 โพสต์ต่อวัน สมาชิกเพิ่ม 4,507 คนใน 7 วัน) ตลาดคนไทยเกิดแล้ว แต่เว็บต่างประเทศยังน้อย",
    "risk": "ยังไม่มีรายการราคากลาง · แมพที่โตเร็วแบบนี้มักลดลงเร็วเมื่อกระแสหมด",
-   "src": "Bloxism, RoStats, Facebook, PlayerAuctions"
+   "src": "Bloxism, RoStats, Facebook, PlayerAuctions",
+   "w": "ค่า Gems มาจากความเห็นคนเดียว"
   },
   {
    "n": "Steal An Egg",
@@ -1677,7 +1822,8 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
    "upd": "ระบบเทรดเคยถูกปิด ก.ย. 2025 และเปิดครบทุกเซิร์ฟเวอร์ตั้งแต่ พ.ค. 2026",
    "opp": "คนเล่นกลับมาเพิ่ม ตลาดบนเว็บเล็กแต่ของแต่ละชิ้นราคาสูง ของสะสมเก่ามีค่าคงที่",
    "risk": "รายการค่าที่อ่านได้เป็นของ พ.ค. · ตลาดบนเว็บเล็ก ขายออกช้า",
-   "src": "Bloxism, RoStats, PlayHub, Pro Game Guides (17 พ.ค.)"
+   "src": "Bloxism, RoStats, PlayHub, Pro Game Guides (17 พ.ค.)",
+   "w": "บางส่วนจากแหล่งเก่า (17 พ.ค.)"
   },
   {
    "n": "Steal a Brainrot",
@@ -1790,7 +1936,8 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
    "upd": "ลีดเดอร์บอร์ดอีเวนต์จบ 19 ธ.ค.",
    "opp": "อีเวนต์เพิ่ม Huge, Titanic และ Gargantuan ใหม่ ของอีเวนต์มักขึ้นราคาหลังจบ",
    "risk": "คนเล่นลดเร็ว ถ้าไม่มีอัปเดตต่ออาจลดอีก",
-   "src": "Bloxism, RoStats, Eldorado, Pro Game Guides"
+   "src": "Bloxism, RoStats, Eldorado, Pro Game Guides",
+   "w": "ราคาบางตัวเป็นของ มิ.ย."
   },
   {
    "n": "Anime Crusaders X",
@@ -1831,7 +1978,8 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
    "upd": "ยังไม่ได้ตรวจ",
    "opp": "ยังไม่วิเคราะห์ เพราะยังไม่เจอข้อมูลการเทรด",
    "risk": "",
-   "src": "Bloxism, RoStats"
+   "src": "Bloxism, RoStats",
+   "w": "ยังไม่มีข้อมูลการเทรด"
   },
   {
    "n": "Flee the Facility",
@@ -1852,7 +2000,8 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
    "upd": "ยังไม่ได้ตรวจ",
    "opp": "คนเล่นพุ่งแรง แต่การเทรดยังเงียบมาก ถ้าคนเล่นอยู่ต่อ ตลาดของแต่งอาจคึกขึ้น",
    "risk": "ตลาดเล็กมาก ของเป็นแค่ของแต่ง",
-   "src": "Bloxism, game.guide"
+   "src": "Bloxism, game.guide",
+   "w": "ยังวิเคราะห์ไม่ละเอียด"
   },
   {
    "n": "Grow a Garden",
@@ -1879,7 +2028,8 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
    "upd": "ยังไม่ได้ตรวจ",
    "opp": "เคยเป็นแมพใหญ่ ตลาดยังมีของเยอะ แต่กำลังหดตามคนเล่น",
    "risk": "คนเล่นลดต่อเนื่อง",
-   "src": "Bloxism, Eldorado, game.guide"
+   "src": "Bloxism, Eldorado, game.guide",
+   "w": "ยังวิเคราะห์ไม่ละเอียด"
   },
   {
    "n": "Blade Ball",
@@ -1899,7 +2049,8 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
    "upd": "ยังไม่ได้ตรวจ",
    "opp": "ยังไม่มีข้อมูลพอจะวิเคราะห์",
    "risk": "",
-   "src": "Bloxism, PlayerAuctions"
+   "src": "Bloxism, PlayerAuctions",
+   "w": "ยังวิเคราะห์ไม่ละเอียด"
   },
   {
    "n": "King Legacy",
@@ -1920,7 +2071,8 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
    "upd": "ยังไม่ได้ตรวจ",
    "opp": "คนที่ยังเล่นเทรดจริงจัง ของที่ขอบ่อยเป็นไอเท็มหายาก ไม่ใช่ผลไม้",
    "risk": "คนเล่นลดแรง",
-   "src": "Bloxism, game.guide"
+   "src": "Bloxism, game.guide",
+   "w": "ยังวิเคราะห์ไม่ละเอียด"
   },
   {
    "n": "Chop a Tree and Grow an Egg",
@@ -1985,7 +2137,8 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
    "opp": "มีรายการค่าและทิศทางราคารายตัวที่อัปเดตบ่อย เหมาะกับการติดตามว่าไอเท็มไหนขึ้นหรือลง ผู้เล่นกลุ่มนี้เทรดจริงจัง",
    "risk": "คนเล่นลดลง · ผู้ทำรายการเตือนว่าค่าของตัวท็อปอาจสูงเกินจริง",
    "src": "Bloxism, AxeeTech 8 ธ.ค. (ค่าจาก game.guide 7 พ.ย.), game.guide",
-   "tag": "ราคานิ่ง มีหน่วยวัดชัด"
+   "tag": "ราคานิ่ง มีหน่วยวัดชัด",
+   "w": "ค่าไอเท็มจากแหล่ง 7 พ.ย."
   },
   {
    "n": "Creatures of Sonaria",
@@ -2037,7 +2190,8 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
    "upd": "ปิดปรับปรุงอยู่",
    "opp": "ยังไม่นับเป็นแมพ 3k+ เพราะปิดปรับปรุง ถ้าเปิดกลับมา การเทรดคึกพอๆ กับแมพใหญ่",
    "risk": "ยังไม่รู้ว่าจะเปิดเมื่อไร",
-   "src": "game.guide, rowatcher, Bloxodes"
+   "src": "game.guide, rowatcher, Bloxodes",
+   "w": "ยืนยันไม่ได้ว่าเกมเปิดอยู่"
   },
   {
    "n": "Sorcerer Tower Defense",
@@ -2046,7 +2200,6 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
     "sorcerer",
     "จูจุตสึ"
    ],
-   "players": "ไม่อยู่ใน 100 อันดับของ Bloxism (ต่ำกว่า 12,200 คน) และยังยืนยันจำนวนคนเล่นตอนนี้ไม่ได้",
    "trade": "เทรดยูนิต",
    "top": "ที่เสนอบ่อย: Overtime Sorcerer (Overdrive), Sorcerer Killer (Resurrected), Fortune Sorcerer Agent · คนขอส่วนใหญ่รับข้อเสนอ",
    "markets": [
@@ -2056,11 +2209,12 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
      "u": "https://www.game.guide/trading/sorcerer-tower-defense"
     }
    ],
-   "trend": "ยังไม่มีข้อมูลที่มีวันที่",
+   "trend": "คนเล่น 1,233 คน (15 ธ.ค. 12:25 น.) ยังไม่มีข้อมูลย้อนหลัง",
    "upd": "ยังไม่ได้ตรวจ",
-   "opp": "ยังไม่วิเคราะห์ เพราะยืนยันคนเล่นไม่ได้ · บอร์ดเทรดคึกกว่า AOTR",
+   "opp": "มีการเทรดจริงบนบอร์ด game.guide แต่ยังไม่ได้วิเคราะห์ละเอียด",
    "risk": "",
-   "src": "game.guide"
+   "src": "game.guide, roproxy",
+   "w": "ยังวิเคราะห์ไม่ละเอียด"
   },
   {
    "n": "Dragon Adventures",
@@ -2069,7 +2223,6 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
     "มังกร",
     "dragon"
    ],
-   "players": "ไม่อยู่ใน 100 อันดับของ Bloxism (ต่ำกว่า 12,200 คน) และยังยืนยันจำนวนคนเล่นตอนนี้ไม่ได้",
    "trade": "เทรดมังกร ใช้เหรียญเป็นหน่วยค่า",
    "top": "ที่เสนอบ่อย: Alatura, Phyllantis",
    "markets": [
@@ -2079,18 +2232,18 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
      "u": "https://www.game.guide/trading/dragon-adventures"
     }
    ],
-   "trend": "ยังไม่มีข้อมูลที่มีวันที่",
+   "trend": "คนเล่น 4,650 คน (15 ธ.ค. 12:25 น.) ยังไม่มีข้อมูลย้อนหลัง",
    "upd": "ยังไม่ได้ตรวจ",
-   "opp": "ยังไม่วิเคราะห์ เพราะยืนยันคนเล่นไม่ได้",
+   "opp": "มีการเทรดจริงบนบอร์ด game.guide แต่ยังไม่ได้วิเคราะห์ละเอียด",
    "risk": "",
-   "src": "game.guide"
+   "src": "game.guide, roproxy",
+   "w": "ยังวิเคราะห์ไม่ละเอียด"
   },
   {
    "n": "Garden Tower Defense",
    "aka": [
     "GTD"
    ],
-   "players": "ไม่อยู่ใน 100 อันดับของ Bloxism (ต่ำกว่า 12,200 คน) และยังยืนยันจำนวนคนเล่นตอนนี้ไม่ได้",
    "trade": "เทรดพืชและยูนิต",
    "top": "ที่เสนอบ่อย: Trithorn · ที่ขอบ่อย: Timekeeper",
    "markets": [
@@ -2100,14 +2253,422 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--mut)}nav.scroll a:hover{
      "u": "https://www.game.guide/trading/garden-tower-defense"
     }
    ],
-   "trend": "ยังไม่มีข้อมูลที่มีวันที่",
+   "trend": "คนเล่น 5,130 คน (15 ธ.ค. 12:25 น.) ยังไม่มีข้อมูลย้อนหลัง",
    "upd": "ยังไม่ได้ตรวจ",
-   "opp": "ยังไม่วิเคราะห์ เพราะยืนยันคนเล่นไม่ได้",
+   "opp": "มีการเทรดจริงบนบอร์ด game.guide แต่ยังไม่ได้วิเคราะห์ละเอียด",
    "risk": "",
-   "src": "game.guide"
+   "src": "game.guide, roproxy",
+   "w": "ยังวิเคราะห์ไม่ละเอียด"
+  },
+  {
+   "n": "Fish It!",
+   "aka": [
+    "fish it",
+    "ฟิชอิท",
+    "ตกปลา"
+   ],
+   "tag": "ข้อมูลเบื้องต้น",
+   "w": "ค่าไอเท็มจากเว็บแฟนคลับ ม.ค. 2026",
+   "trade": "หน้าต่างเทรดในเกม กดปุ่ม Trade ด้านซ้ายแล้วเลือกผู้เล่นที่อยู่ใกล้",
+   "top": "ปลาหายาก เช่น Nessie, Skeletal Nessie, Plesiosaur",
+   "prices": "ค่าที่ชุมชนใช้ (หน่วย Enchant Relic): Nessie 200–700, Skeletal Nessie 100–500, Plesiosaur 150–200",
+   "markets": [
+    {
+     "n": "รายการค่าไอเท็มของเว็บแฟนคลับ",
+     "v": "ลงวันที่ 28 ม.ค. 2026",
+     "u": "https://fishitweb.pages.dev/guides/trading-values"
+    },
+    {
+     "n": "คู่มือเทรดของ roonby",
+     "v": "29 มี.ค. 2026",
+     "u": "https://roonby.com/2026/03/29/fish-it-trading-guide-how-to-unlock-trading/"
+    }
+   ],
+   "trend": "คนเล่น 84,165 คน (15 ธ.ค. 12:25 น.) ยังไม่มีข้อมูลย้อนหลัง",
+   "upd": "ยังไม่ได้ตรวจ",
+   "opp": "คนเล่นเยอะมากและเทรดได้ แต่ยังไม่เจอตลาดบนเว็บที่ใหญ่ ถ้ามีร้านเปิดขายมากขึ้นอาจเป็นตลาดใหญ่ถัดไป",
+   "risk": "ค่าไอเท็มมาจากเว็บแฟนคลับ ยังไม่มีแหล่งที่สอง",
+   "src": "fishitweb, roonby, roproxy"
+  },
+  {
+   "n": "Jailbreak",
+   "aka": [
+    "jailbreak",
+    "เจลเบรก",
+    "เจลเบรค"
+   ],
+   "tag": "ข้อมูลเบื้องต้น",
+   "w": "ราคาจากบทความ พ.ค. 2026",
+   "trade": "เทรดรถ สี HyperChrome และไอเท็มตกแต่งในเกม",
+   "top": "HyperShift, Javelin, HyperChrome ระดับ 5",
+   "prices": "ช่วงราคาบน Eldorado (บทความ 14 พ.ค. 2026): HyperShift $200–$300+, Javelin $40–$70, HyperDiamond ระดับ 5 $40–$60, HyperBlue ระดับ 5 $45–$55",
+   "markets": [
+    {
+     "n": "บทความราคา Jailbreak ของ Eldorado",
+     "v": "14 พ.ค. 2026",
+     "u": "https://www.eldorado.gg/blog/roblox-en/roblox-jailbreak-values-list/"
+    },
+    {
+     "n": "Jailbreak Trading Network",
+     "v": "บล็อกบันทึกค่าที่เปลี่ยน",
+     "u": "https://blog.jailbreaktradingnetwork.com/2025/12/roblox-jailbreak-trading-network_0377250475.html"
+    }
+   ],
+   "trend": "คนเล่น 3,948 คน (15 ธ.ค. 12:25 น.)",
+   "upd": "ยังไม่ได้ตรวจ",
+   "opp": "เกมเก่าที่ตลาดเทรดนิ่ง มีเว็บติดตามค่าหลายเว็บ เหมาะดูราคาอ้างอิงมากกว่าหาของที่จะขึ้นเร็ว",
+   "risk": "คนเล่นน้อยลงมากจากช่วงพีค",
+   "src": "Eldorado, Jailbreak Trading Network, roproxy"
+  },
+  {
+   "n": "Royale High",
+   "aka": [
+    "royale high",
+    "รอยัลไฮ"
+   ],
+   "tag": "ข้อมูลเบื้องต้น",
+   "w": "ค่าจากบทความร้าน 9 พ.ย.",
+   "trade": "เทรดเฮโล ชุด และเครื่องประดับ ค่าเป็นเพชร (Diamonds)",
+   "top": "เฮโลรุ่นอีเวนต์ เช่น Divine Adoration Everfriend 2024",
+   "prices": "ค่าประมาณจากชุมชน (เพชร): Divine Adoration Everfriend Halo 2024 16M–17.2M, Harmonic Hearts Everfriend 2025 15M–17M, Moonlit Meadow 2025 15M–16.5M",
+   "markets": [
+    {
+     "n": "บทความจัดอันดับเฮโลของ U7BUY",
+     "v": "9 พ.ย. 2026",
+     "u": "https://www.u7buy.com/blog/royale-high-halo-tier-list/"
+    }
+   ],
+   "trend": "คนเล่น 4,329 คน (15 ธ.ค. 12:25 น.)",
+   "upd": "มีเฮโลอีเวนต์ใหม่ทุกฤดู เช่น Eveningfall",
+   "opp": "เฮโลรุ่นเก่าที่ไม่ออกแล้วมักราคาไม่ลง แต่ตลาดซื้อด้วยเงินจริงยังเล็ก",
+   "risk": "ค่ามาจากร้านค้าแหล่งเดียว",
+   "src": "U7BUY, roproxy"
+  },
+  {
+   "n": "Murderers VS Sheriffs Duels",
+   "aka": [
+    "mvsd",
+    "murderers vs sheriffs",
+    "มีดปืน"
+   ],
+   "tag": "ข้อมูลเบื้องต้น",
+   "w": "ค่าไอเท็มเก่า เม.ย. 2025",
+   "trade": "เทรดสกินอาวุธ ชุด และของสะสม",
+   "top": "ชุด Dragonfire หลายสี",
+   "prices": "ค่าจาก Pro Game Guides (28 เม.ย. 2025): Red Dragonfire Set 600K, Purple / Black / Blue Dragonfire Set 560K",
+   "markets": [
+    {
+     "n": "GameBoost",
+     "v": "มีหน้าขายไอเท็ม MVSD",
+     "u": "https://gameboost.com/murderers-vs-sheriffs-duels/items"
+    },
+    {
+     "n": "Z2U",
+     "v": "มีหน้าขายไอเท็ม MVSD",
+     "u": "https://www.z2u.com/murderers-vs-sheriffs-duels/items-3-28579"
+    },
+    {
+     "n": "รายการค่าของ Pro Game Guides",
+     "v": "28 เม.ย. 2025",
+     "u": "https://progameguides.com/roblox/murderers-vs-sheriffs-duels-trading-value-list-roblox/"
+    }
+   ],
+   "trend": "คนเล่น 7,204 คน (15 ธ.ค. 12:25 น.)",
+   "upd": "ยังไม่ได้ตรวจ",
+   "opp": "คนเล่นเกิน 7K และมีร้านบนเว็บหลายเจ้า น่าจับตาเป็นตลาดขนาดกลาง แต่ต้องหาค่าไอเท็มที่ใหม่กว่านี้ก่อน",
+   "risk": "ค่าไอเท็มที่อ่านได้เก่ากว่าหนึ่งปี",
+   "src": "Pro Game Guides, GameBoost, Z2U, roproxy"
+  },
+  {
+   "n": "Survive the Killer",
+   "aka": [
+    "stk",
+    "survive the killer"
+   ],
+   "tag": "ข้อมูลเบื้องต้น",
+   "w": "ค่าไอเท็มเก่า ก.ค. 2024",
+   "trade": "เทรดมีดและตัวละครฆาตกรรุ่นจำกัด",
+   "top": "มีดรุ่นจำกัด เช่น Galaxy, Medalist Mangler",
+   "prices": "ค่าจาก Pro Game Guides (31 ก.ค. 2024): Galaxy 100M, Medalist Mangler 30M, Fey's Slycer 16M",
+   "markets": [
+    {
+     "n": "รายการค่าของ Pro Game Guides",
+     "v": "31 ก.ค. 2024",
+     "u": "https://progameguides.com/roblox/roblox-stk-value-list-all-survive-the-killer-trading-values/"
+    }
+   ],
+   "trend": "คนเล่น 8,708 คน (15 ธ.ค. 12:25 น.)",
+   "upd": "ยังไม่ได้ตรวจ",
+   "opp": "คนเล่นเกือบ 9K และมีของรุ่นจำกัด แต่ยังไม่เจอตลาดบนเว็บที่น่าเชื่อถือ",
+   "risk": "ค่าไอเท็มเก่ามาก",
+   "src": "Pro Game Guides, roproxy"
+  },
+  {
+   "n": "Bubble Gum Simulator INFINITY",
+   "aka": [
+    "bgsi",
+    "bubble gum",
+    "บับเบิ้ลกัม"
+   ],
+   "tag": "ข้อมูลเบื้องต้น",
+   "w": "ค่าไอเท็มเก่า พ.ค. 2025",
+   "trade": "เทรดสัตว์เลี้ยงในเกม",
+   "top": "สัตว์ Secret เช่น MAN FACE GOD, DOGGY1337",
+   "prices": "ค่าจาก The Backdash (23 พ.ค. 2025): MAN FACE GOD 75,000, DOGGY1337 35,000, Easter Basket 20,000",
+   "markets": [
+    {
+     "n": "รายการค่าของ The Backdash",
+     "v": "23 พ.ค. 2025",
+     "u": "https://thebackdash.com/gaming/all-pet-trade-values-in-bubble-gum-simulator-infinity/"
+    },
+    {
+     "n": "bgsi.io",
+     "v": "เว็บค่าของชุมชน",
+     "u": "https://bgsi.io/faq"
+    }
+   ],
+   "trend": "คนเล่น 7,278 คน (15 ธ.ค. 12:25 น.)",
+   "upd": "ยังไม่ได้ตรวจ",
+   "opp": "เคยเป็นแมพใหญ่ คนเล่นลดลงมาเหลือราว 7K ตลาดเทรดยังมีแต่ไม่โตแล้ว",
+   "risk": "ค่าไอเท็มเก่า",
+   "src": "The Backdash, bgsi.io, roproxy"
+  },
+  {
+   "n": "Anime Vanguards",
+   "aka": [
+    "anime vanguards",
+    "av",
+    "แวนการ์ด"
+   ],
+   "tag": "ต่ำกว่า 1,000 คน",
+   "trade": "เทรดยูนิต สกิน และชุดบันเดิล ค่าเป็น Gems",
+   "top": "บันเดิลระดับ 3 เช่น 25th Hour Bundle 3, Executioner Bundle 3",
+   "prices": "ค่าจาก game.guide (14 ธ.ค. 2026, Gems): 25th Hour Bundle 3 10.5K, Executioner Bundle 3 10.5K, Holy Deceiver Bundle 3 10K · ความต้องการต่ำมากเกือบทุกตัว",
+   "markets": [
+    {
+     "n": "รายการค่าของ game.guide",
+     "v": "14 ธ.ค. 2026",
+     "u": "https://www.game.guide/anime-vanguards-value-list"
+    },
+    {
+     "n": "เครื่องคิดเทรดของ game.guide",
+     "v": "",
+     "u": "https://www.game.guide/anime-vanguards-trade-calculator"
+    }
+   ],
+   "players": "967 คน (15 ธ.ค. 12:25 น.)",
+   "trend": "คนเล่น 967 คน (15 ธ.ค. 12:25 น.) ต่ำกว่าเกณฑ์ 1,000 คน",
+   "upd": "ยังไม่ได้ตรวจ",
+   "opp": "ค่าไอเท็มยังขยับ (Clatakiri ขึ้น 43%) แต่คนเล่นน้อยแล้ว ความต้องการต่ำ ไม่แนะนำให้จับตา",
+   "risk": "คนเล่นต่ำกว่าเกณฑ์",
+   "src": "game.guide, roproxy"
+  },
+  {
+   "n": "Grand Piece Online",
+   "aka": [
+    "gpo",
+    "grand piece",
+    "จีพีโอ"
+   ],
+   "tag": "ข้อมูลเบื้องต้น",
+   "w": "ค่าไอเท็มจาก 9 ก.พ.",
+   "trade": "เทรดผลไม้ปีศาจและเครื่องแต่งกาย มีเซิร์ฟเวอร์เทรด",
+   "top": "Marine Cape, Marine Cap, Cool Shades",
+   "prices": "ค่าจาก game.guide (9 ก.พ. 2026): Marine Cape 1M, Marine Cap 1M, Cool Shades 1M, Anomalized Mega-Pow 95K",
+   "markets": [
+    {
+     "n": "รายการค่าของ game.guide",
+     "v": "9 ก.พ. 2026",
+     "u": "https://www.game.guide/gpo-value-list"
+    },
+    {
+     "n": "PlayerAuctions (ผลไม้ GPO)",
+     "v": "มีประกาศขาย",
+     "u": "https://www.playerauctions.com/vi/gpo-items/devil-fruits/"
+    }
+   ],
+   "trend": "คนเล่น 2,688 คน (15 ธ.ค. 12:25 น.) ต่ำกว่า 3,000",
+   "upd": "ยังไม่ได้ตรวจ",
+   "opp": "ตลาดเก่าที่ยังมีคนขายบนเว็บ แต่คนเล่นต่ำกว่า 3K จึงไม่อยู่ในรายการจับตา",
+   "risk": "ค่าไอเท็มอายุหลายเดือน",
+   "src": "game.guide, PlayerAuctions, roproxy"
+  },
+  {
+   "n": "Arm Wrestle Simulator",
+   "aka": [
+    "arm wrestle",
+    "แขนงัด",
+    "งัดข้อ"
+   ],
+   "tag": "ข้อมูลเบื้องต้น",
+   "w": "ยังอ่านค่าไอเท็มไม่ได้",
+   "trade": "เทรดสัตว์เลี้ยงในเกม",
+   "top": "ยังอ่านรายชื่อไม่ได้ เพราะตารางค่าโหลดจากสคริปต์",
+   "markets": [
+    {
+     "n": "รายการค่าของ game.guide",
+     "v": "อ่านตารางไม่ได้",
+     "u": "https://www.game.guide/arm-wrestle-simulator-value-list"
+    }
+   ],
+   "trend": "คนเล่น 2,505 คน (15 ธ.ค. 12:25 น.) ต่ำกว่า 3,000",
+   "upd": "ยังไม่ได้ตรวจ",
+   "opp": "ยังไม่วิเคราะห์ คนเล่นต่ำกว่า 3K",
+   "risk": "",
+   "src": "game.guide, roproxy"
+  },
+  {
+   "n": "Car Dealership Tycoon",
+   "aka": [
+    "cdt",
+    "car dealership",
+    "ร้านรถ"
+   ],
+   "tag": "ข้อมูลเบื้องต้น",
+   "w": "ค่าไอเท็มเก่า เม.ย. 2025",
+   "trade": "เทรดรถด้วย Trade Token",
+   "top": "รถอีเวนต์และรถซีซัน เช่น Pagani Zonda R",
+   "prices": "ค่าจาก Pro Game Guides (7 เม.ย. 2025, Trade Token): Pagani Zonda R 250K–300K, Shelby 427 S/C Cobra 120K–150K",
+   "markets": [
+    {
+     "n": "รายการค่าของ Pro Game Guides",
+     "v": "7 เม.ย. 2025",
+     "u": "https://progameguides.com/roblox/car-dealership-tycoon-trading-value-list-roblox/"
+    }
+   ],
+   "trend": "คนเล่น 1,816 คน (15 ธ.ค. 12:25 น.)",
+   "upd": "ยังไม่ได้ตรวจ",
+   "opp": "ยังไม่วิเคราะห์ คนเล่นต่ำกว่า 3K",
+   "risk": "ค่าไอเท็มเก่า",
+   "src": "Pro Game Guides, roproxy"
+  },
+  {
+   "n": "Fruit Battlegrounds",
+   "aka": [
+    "fruit battlegrounds",
+    "fbg",
+    "ผลไม้"
+   ],
+   "tag": "ข้อมูลเบื้องต้น",
+   "w": "มีแค่อันดับ ไม่มีราคา",
+   "trade": "เทรดผลไม้ในเกม",
+   "top": "ผลไม้อันดับ S+: DarkXQuake, Dough V2, Okuchi, Ope V2, Soul",
+   "markets": [
+    {
+     "n": "อันดับค่าของ PropelRC",
+     "v": "29 ต.ค. 2026",
+     "u": "https://www.propelrc.com/?p=134433"
+    }
+   ],
+   "trend": "คนเล่น 2,818 คน (15 ธ.ค. 12:25 น.) ต่ำกว่า 3,000",
+   "upd": "ยังไม่ได้ตรวจ",
+   "opp": "ยังไม่วิเคราะห์ คนเล่นต่ำกว่า 3K",
+   "risk": "",
+   "src": "PropelRC, roproxy"
+  },
+  {
+   "n": "War Tycoon",
+   "aka": [
+    "war tycoon",
+    "วอร์ไทคูน"
+   ],
+   "tag": "ข้อมูลเบื้องต้น",
+   "w": "ยังไม่มีรายชื่อไอเท็ม",
+   "trade": "เทรดได้ มีประกาศบนบอร์ดเทรด",
+   "top": "ยังไม่ได้ตรวจ",
+   "markets": [
+    {
+     "n": "บอร์ดเทรด game.guide",
+     "v": "ราว 15 ประกาศใหม่ใน 7 วัน (15 ธ.ค.)",
+     "u": "https://www.game.guide/trading"
+    }
+   ],
+   "trend": "คนเล่น 3,231 คน (15 ธ.ค. 12:25 น.)",
+   "upd": "ยังไม่ได้ตรวจ",
+   "opp": "คนเล่นเกิน 3K แต่ประกาศเทรดน้อย ตลาดยังเล็ก",
+   "risk": "",
+   "src": "game.guide, roproxy"
+  },
+  {
+   "n": "Heavyweight Fishing",
+   "aka": [
+    "heavyweight fishing",
+    "ตกปลา"
+   ],
+   "tag": "ข้อมูลเบื้องต้น",
+   "w": "ยังไม่มีรายชื่อไอเท็ม",
+   "trade": "เทรดได้ แต่ประกาศบนบอร์ดน้อยมาก",
+   "top": "ยังไม่ได้ตรวจ",
+   "markets": [
+    {
+     "n": "บอร์ดเทรด game.guide",
+     "v": "1 ประกาศใหม่ใน 7 วัน (15 ธ.ค.)",
+     "u": "https://www.game.guide/trading"
+    }
+   ],
+   "trend": "คนเล่น 4,882 คน (15 ธ.ค. 12:25 น.)",
+   "upd": "ยังไม่ได้ตรวจ",
+   "opp": "คนเล่นเกือบ 5K แต่ยังแทบไม่มีการเทรดที่มองเห็นได้",
+   "risk": "",
+   "src": "game.guide, roproxy"
   }
  ],
- "searchNote": "พิมพ์ชื่อแมพ (ไทยหรืออังกฤษ ชื่อย่อก็ได้) เพื่อดูไอเท็มที่เทรดบ่อย ราคา ตลาด กลุ่มเฟสไทย คนเล่น และโอกาส · ค้นได้เฉพาะแมพที่รวบรวมไว้แล้ว ถ้าไม่เจอ แปลว่ายังไม่มีแมพนั้นในรายการ"
+ "searchNote": "พิมพ์ชื่อแมพ (ไทยหรืออังกฤษ ชื่อย่อก็ได้) เพื่อดูไอเท็มที่เทรดบ่อย ราคา ตลาด กลุ่มเฟสไทย คนเล่น และโอกาส · ค้นได้ทุกแมพใน Roblox: แมพที่รวบรวมไว้แสดงข้อมูลครบ ส่วนแมพอื่นแสดงคนเล่นสดจาก Roblox อย่างเดียว · ป้ายสีส้มคือข้อมูลที่แหล่งเก่า แหล่งอ่อน หรือยังวิเคราะห์ไม่ละเอียด",
+ "uid": {
+  "Anime Pixel Legends": 10774764208,
+  "Steal An Egg": 10563114921,
+  "Adopt Me!": 383310974,
+  "Murder Mystery 2": 66654135,
+  "Bee Swarm Simulator": 601130232,
+  "Steal a Brainrot": 7709344486,
+  "Anime Adventures": 3183403065,
+  "Toilet Tower Defense": 4778845442,
+  "Pet Simulator 99": 3317771874,
+  "Chop a Tree and Grow an Egg": 10774649708,
+  "Steal an Anime Pack": 10701622575,
+  "Anime Crusaders X": 7660436108,
+  "Attack on Titan Revolution": 4658598196,
+  "Driving Empire": 1202096104,
+  "Creatures of Sonaria": 1831550657,
+  "Flee the Facility": 372226183,
+  "Grow a Garden": 7436755782,
+  "Blade Ball": 4777817887,
+  "King Legacy": 1451439645,
+  "Sorcerer Tower Defense": 6069634717,
+  "Dragon Adventures": 1235188606,
+  "Garden Tower Defense": 7703614594,
+  "Fish It!": 6701277882,
+  "Survive the Killer": 1489026993,
+  "Bubble Gum Simulator INFINITY": 6504986360,
+  "Murderers VS Sheriffs Duels": 4348829796,
+  "Heavyweight Fishing": 8342498724,
+  "Royale High": 321778215,
+  "Jailbreak": 245662005,
+  "War Tycoon": 1526814825,
+  "Fruit Battlegrounds": 3457700596,
+  "Grand Piece Online": 648454481,
+  "Arm Wrestle Simulator": 4582358979,
+  "Car Dealership Tycoon": 605887098,
+  "Anime Vanguards": 5578556129
+ },
+ "status": [
+  {
+   "h": "สด",
+   "t": "[LIVE] จำนวนคนเล่นในตารางและในผลค้นหา ดึงจาก Roblox ทุก 2 นาทีขณะเปิดหน้านี้ และการค้นชื่อแมพที่ยังไม่อยู่ในรายการ ซึ่งแสดงคนเล่นสดจาก Roblox ถ้าดึงไม่ได้ จะเหลือตัวเลขที่บันทึกไว้"
+  },
+  {
+   "h": "อัปเดตวันละครั้ง (10:41 น.)",
+   "t": "ราคาไอเท็มบนเว็บ, ตารางประกาศขายมากที่สุด, ตลาดบนเว็บ, การเปลี่ยนแปลง 7 วัน, ค่าเฉลี่ยรายเดือน, แมพที่มีโอกาสโต, แมพน่าสนใจ และข้อมูลแต่ละแมพในช่องค้นหา"
+  },
+  {
+   "h": "ไม่อัปเดตอัตโนมัติ",
+   "t": "ราคาบาทและข้อมูลกลุ่ม Facebook ไทย ต้องล็อกอินจึงจะอ่านได้ รอบอัตโนมัติไม่ล็อกอิน ข้อมูลส่วนนี้จึงค้างที่ 15 ธ.ค."
+  },
+  {
+   "h": "แหล่งเก่าหรืออ่อน",
+   "t": "ติดป้ายสีส้มไว้ที่ไอเท็มและแมพนั้นๆ เช่น ราคา PS99 ของเดือน มิ.ย., ค่า TTD วันที่ 14 พ.ย., ค่า Harvester (MM2) จากสำเนา 7 ธ.ค., ค่า APL จากความเห็นคนเดียว, รายการขายแล้วของ Gameflip ที่ไม่มีลิงก์ และค่าไอเท็มของแมพที่เพิ่มใหม่หลายแมพซึ่งเป็นของปี 2024–2025"
+  }
+ ]
 }
 </script>
 <script>
@@ -2117,6 +2678,7 @@ const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 const $=id=>document.getElementById(id);
 const A=(u,t)=>u?`<a href="${E(u)}" target="_blank" rel="noopener">${E(t)}</a>`:E(t);
 const pct=v=>v==null?'<span class="pill nu">ใหม่/ไม่มีข้อมูล</span>':`<span class="pill ${v>0?'up':v<0?'dn':'nu'}">${v>0?'+':''}${v.toFixed(1)}%</span>`;
+const WN=w=>w?`<span class="pill warn">${E(w)}</span>`:'';
 const k=n=>n>=1000?(n/1000).toFixed(1).replace(/\.0$/,'')+'K':String(n);
 const N=n=>n.toLocaleString('en-US');
 $('asof').textContent=D.asof;$('headline').textContent=D.headline;$('lede').textContent=D.lede;
@@ -2124,8 +2686,7 @@ $('gamesNote').textContent=D.gamesNote;$('growthNote').textContent=D.growthNote;
 $('kpis').innerHTML=D.kpis.map(x=>`<div class="kpi"><span class="mut sm">${E(x.l)}</span><b>${E(x.v)}</b><span class="sm ${x.c==='up'?'':'mut'}" style="${x.c==='up'?'color:var(--up)':''}">${E(x.s)}</span></div>`).join('');
 const max=Math.max(...D.games.map(g=>g.now));
 $('bars').innerHTML=D.games.map(g=>`<div class="br"><span>${E(g.n)}</span><span class="t"><i style="width:${(g.now/max*100).toFixed(1)}%"></i></span><span class="v">${k(g.now)} ${pct(g.d7)}</span></div>`).join('');
-const BX={"Anime Pixel Legends": "anime-pixel-legends", "Steal An Egg": "steal-an-egg", "Adopt Me!": "adopt-me", "Murder Mystery 2": "murder-mystery-2", "Bee Swarm Simulator": "bee-swarm-simulator", "Steal a Brainrot": "steal-a-brainrot", "Anime Adventures": "aa", "Toilet Tower Defense": "toilet-tower-defense", "Pet Simulator 99": "pet-simulator-99", "Chop a Tree and Grow an Egg": "chop-a-tree-and-grow-an-egg", "Steal an Anime Pack": "steal-an-anime-pack", "Anime Crusaders X": "anime-crusaders", "Attack on Titan Revolution": "attack-on-titan-revolution", "Driving Empire": "driving-empire-car-racing-rp", "Creatures of Sonaria": "creatures-of-sonaria-survive-kaiju-animals", "Flee the Facility": "flee-the-facility", "Grow a Garden": "grow-a-garden", "Blade Ball": "blade-ball", "King Legacy": "king-legacy"};const LV=n=>BX[n]?`<img class="live" src="https://bloxism.com/api/badge/${BX[n]}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:"";
-$('gtable').tBodies[0].innerHTML=D.games.map(g=>`<tr><td><b>${E(g.n)}</b></td><td class="n">${LV(g.n)}<span class="mut sm">${N(g.now)}</span></td><td>${pct(g.d7)}</td><td class="n">${E(g.avg)} ${g.avgc==null?'':pct(g.avgc)}</td><td class="sm">${E(g.how)}</td></tr>`).join('');
+$('gtable').tBodies[0].innerHTML=D.games.map(g=>`<tr><td><b>${E(g.n)}</b></td><td class="n"><span data-live="${E(g.n)}">${N(g.now)}</span></td><td>${pct(g.d7)}</td><td class="n">${E(g.avg)} ${g.avgc==null?'':pct(g.avgc)}</td><td class="sm">${E(g.how)}</td></tr>`).join('');
 $('unchecked').innerHTML=D.unchecked.map(x=>`<li>${E(x)}</li>`).join('');
 $('picks').innerHTML=D.picks.map((p,i)=>`<div class="pick"><div class="hd"><h3>${i+1}. ${E(p.g)}</h3><span class="rank">${E(p.tag)}</span></div><dl><dt>ทำไมถึงน่าจะโต</dt><dd>${E(p.why)}</dd><dt>ความเสี่ยง</dt><dd>${E(p.risk)}</dd></dl><p class="src">ที่มา: ${E(p.src)}</p></div>`).join('');
 $('slow').innerHTML=D.slow.map(x=>`<li>${x}</li>`).join('');
@@ -2135,27 +2696,28 @@ const PR=D.profiles||[],GM=new Map(D.games.map(g=>[g.n,g]));
 const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9\u0e00-\u0e7f]+/g,'');
 $('searchNote').textContent=D.searchNote+' (ตอนนี้มี '+PR.length+' แมพ)';
 $('qlist').innerHTML=PR.map(x=>`<option value="${E(x.n)}">`).join('');
-const card=x=>{const g=GM.get(x.n);const pl=g?`คนเล่น <b>${N(g.now)}</b> ${pct(g.d7)} <span class="mut">ใน 7 วัน</span>`:`<span class="mut">${E(x.players||'ยังไม่มีข้อมูลคนเล่น')}</span>`;const lv=LV(x.n);
+const card=x=>{const g=GM.get(x.n);const pl=g?`คนเล่น <b data-live="${E(x.n)}">${N(g.now)}</b> ${pct(g.d7)} <span class="mut">ใน 7 วัน</span>`:`<span class="mut" data-live-alt="${E(x.n)}">${E(x.players||'ยังไม่มีข้อมูลคนเล่น')}</span>`;
  const pr=[...(D.prices.web||[]),...(D.prices.th||[])].filter(b=>b.g===x.n).flatMap(b=>b.items).slice(0,8);
  const grp=((D.markets.th&&D.markets.th.groups)||[]).filter(t=>t.g===x.n);
  const li=(a)=>a.length?`<ul class="plain">${a.join('')}</ul>`:'<span class="mut">ยังไม่มีข้อมูล</span>';
- return `<div class="pick" style="margin-top:16px"><div class="hd"><h3>${E(x.n)}</h3>${x.tag?`<span class="rank">${E(x.tag)}</span>`:''}</div><p class="sm">${pl}</p>${lv?`<p class="sm mut">คนเล่นสดตอนนี้</p>${lv}`:""}<dl>
+ return `<div class="pick" style="margin-top:16px"><div class="hd"><h3>${E(x.n)}</h3>${x.tag?`<span class="rank">${E(x.tag)}</span>`:''}</div>${x.w?`<p class="sm">${WN(x.w)}</p>`:''}<p class="sm">${pl}</p><dl>
  <dt>เทรดยังไง</dt><dd>${E(x.trade)}</dd>
  <dt>ไอเท็มที่เทรดบ่อยสุด</dt><dd>${E(x.top)}</dd>
- <dt>ราคาตัวอย่าง</dt><dd>${x.prices?E(x.prices):''}${li(pr.map(it=>`<li>${E(it.i)}: <b>${E(it.p)}</b> <span class="mut sm">${A(it.u,it.s)} · ${E(it.d)}</span></li>`))}</dd>
+ <dt>ราคาตัวอย่าง</dt><dd>${x.prices?E(x.prices):''}${li(pr.map(it=>`<li>${E(it.i)}: <b>${E(it.p)}</b> <span class="mut sm">${A(it.u,it.s)} · ${E(it.d)}</span>${WN(it.w)}</li>`))}</dd>
  <dt>ตลาดและบอร์ดเทรด</dt><dd>${x.mtext?E(x.mtext):''}${li((x.markets||[]).map(m=>`<li>${A(m.u,m.n)}: ${E(m.v)}</li>`))}</dd>
  <dt>กลุ่ม Facebook ไทย</dt><dd>${li(grp.map(t=>`<li>${A(t.u,t.n)} <span class="mut sm">สมาชิก ${N(t.m)}${t.p?' · โพสต์ '+E(t.p):''}</span></li>`))}</dd>
  <dt>แนวโน้มคนเล่น</dt><dd>${E(x.trend)}</dd><dt>อัปเดต</dt><dd>${E(x.upd)}</dd>
  <dt>วิเคราะห์โอกาส</dt><dd>${E(x.opp)}</dd>${x.risk?`<dt>ความเสี่ยง</dt><dd>${E(x.risk)}</dd>`:''}</dl><p class="src">ที่มา: ${E(x.src)}</p></div>`};
 const find=q=>{const n=norm(q);if(!n)return[];return PR.filter(x=>[x.n,...(x.aka||[])].some(a=>{const b=norm(a);return b&&(b.includes(n)||n.includes(b))}))};
 const run=()=>{const q=$('q').value,r=find(q);document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.n===q)));
- $('qres').innerHTML=!q.trim()?'':r.length?r.map(card).join(''):`<p class="note sm">ยังไม่มี "${E(q)}" ในรายการ หน้านี้ค้นได้เฉพาะ ${PR.length} แมพที่รวบรวมไว้แล้ว</p>`};
+ $('qres').innerHTML=!q.trim()?'':r.length?r.map(card).join(''):`<p class="note sm" id="nomatch">ยังไม่มี "${E(q)}" ในรายการ ที่รวบรวมข้อมูลไอเท็มไว้ ${PR.length} แมพ</p>`};
 $('chips').innerHTML=PR.map(x=>`<button type="button" data-n="${E(x.n)}" aria-pressed="false">${E(x.n)}</button>`).join('');
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('q').value=b.dataset.n;run()});
 $('q').addEventListener('input',run);
 }
 $('gemlist').innerHTML=(D.gems||[]).map((x,i)=>`<div class="pick" style="margin-top:16px"><div class="hd"><h3>${i+1}. ${E(x.g)}</h3><span class="rank">${E(x.tag)}</span></div><p class="sm">คนเล่น <b>${N(x.now)}</b> ${pct(x.d7)} <span class="mut">ใน 7 วัน</span></p><dl><dt>เทรดยังไง</dt><dd>${E(x.how)}</dd><dt>ไอเท็มและราคา</dt><dd>${E(x.items)}</dd><dt>ความคึกคักของการเทรด</dt><dd>${E(x.market)}</dd><dt>แนวโน้มคนเล่น</dt><dd>${E(x.trend)}</dd><dt>อัปเดต</dt><dd>${E(x.upd)}</dd><dt>ทำไมน่าจับตา</dt><dd>${E(x.why)}</dd><dt>ความเสี่ยง</dt><dd>${E(x.risk)}</dd></dl><p class="src">ที่มา: ${E(x.src)}</p></div>`).join('');
 $('srcs').innerHTML=D.sources.map(s=>`<li>${A(s.u,s.t)}</li>`).join('');
+$('status').innerHTML=(D.status||[]).map(x=>`<dt>${E(x.h)}</dt><dd class="sm">${E(x.t.replace(/^\[LIVE\] /,''))}</dd>`).join('');
 $('unread').innerHTML=D.unread.map(x=>`<li>${E(x)}</li>`).join('');
 
 const T={web:{daily:'ประกาศขายมากที่สุด บนเว็บไซต์',item:'ไอเท็ม',col:'ประกาศที่เปิดอยู่',prices:'ราคาไอเท็มตัวอย่าง บนเว็บไซต์ต่างประเทศ'},
@@ -2173,9 +2735,9 @@ function show(src){
   $('dailyDate').innerHTML=cur?`ข้อมูลวันที่ <b>${E(cur.label)}</b>${prev?` เทียบกับ ${E(prev.label)}`:' · เป็นข้อมูลวันแรก จึงยังไม่มีตัวเลขเปลี่ยนรายวัน'}`:'ยังไม่มีข้อมูล';
   $('dtable').tBodies[0].innerHTML=rows.map((x,i)=>`<tr><td class="n mut">${i+1}</td><td>${E(x.g)}</td><td><b>${E(x.i)}</b></td><td class="n">${N(x.n)}</td><td>${x.ch==null?'<span class="pill nu">ยังไม่มี</span>':`<span class="pill ${x.ch>0?'up':x.ch<0?'dn':'nu'}">${x.ch>0?'+':''}${N(x.ch)}</span>`}</td><td class="sm">${x.p?E(x.p)+' · ':''}<span class="mut">${A(x.u,x.s)}</span></td></tr>`).join('');
   $('soldTitle').textContent=D.soldTitle[src];$('soldNote').textContent=D.soldNote[src];
-  $('sold').innerHTML=(D.sold[src]||[]).map(x=>`<li><span><b>${E(x.i)}</b><span class="src">${E(x.g)} · ${E(x.n)}</span></span><span class="p">${E(x.p)}</span></li>`).join('');
+  $('sold').innerHTML=(D.sold[src]||[]).map(x=>`<li><span><b>${E(x.i)}</b><span class="src">${E(x.g)} · ${E(x.n)}${WN(x.w)}</span></span><span class="p">${E(x.p)}</span></li>`).join('');
   $('pricesTitle').textContent=T[src].prices;$('pricesNote').textContent=D.pricesNote[src];
-  $('pgrid').innerHTML=D.prices[src].map(b=>`<div class="box"><h3>${E(b.g)}</h3><ul class="items">${b.items.map(it=>`<li><span>${E(it.i)}<span class="src">${A(it.u,it.s)} · ${E(it.d)}</span></span><span class="p">${E(it.p)}</span></li>`).join('')}</ul></div>`).join('');
+  $('pgrid').innerHTML=D.prices[src].map(b=>`<div class="box"><h3>${E(b.g)}</h3><ul class="items">${b.items.map(it=>`<li><span>${E(it.i)}<span class="src">${A(it.u,it.s)} · ${E(it.d)}${WN(it.w)}</span></span><span class="p">${E(it.p)}</span></li>`).join('')}</ul></div>`).join('');
   const M=D.markets[src];$('mkTitle').textContent=M.title;$('mkNote').textContent=M.note;
   $('groups').innerHTML=M.groups?`<div class="scroll"><table class="stack" id="gtab"><thead><tr><th>กลุ่ม</th><th>แมพ</th><th>สมาชิก</th><th>เพิ่มใน 7 วัน</th><th>โพสต์</th><th>สร้างเมื่อ / เปลี่ยนชื่อ</th></tr></thead><tbody>${M.groups.map(g=>`<tr><td><b>${A(g.u,g.n)}</b></td><td class="sm">${E(g.g)}</td><td class="n">${N(g.m)}</td><td class="n">${E(g.w||'–')}</td><td class="n sm">${E(g.p||'–')}</td><td class="sm mut">${E(g.c||'–')}</td></tr>`).join('')}</tbody></table></div>`:'';
   $('mwrap').hidden=!M.rows.length;
@@ -2185,6 +2747,47 @@ document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',
 let start='web';try{start=localStorage.getItem('rbx-src')||'web'}catch(e){}
 show(start);
 }
+</script>
+<script>
+(()=>{
+const D=JSON.parse(document.getElementById('data').textContent),UID=D.uid||{};
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N=n=>Number(n).toLocaleString('en-US'),$=id=>document.getElementById(id);
+const BY={};for(const [n,id] of Object.entries(UID))BY[id]=n;
+const LIVE={};let ok=false;
+const hm=()=>new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'});
+function paint(){
+ document.querySelectorAll('[data-live]').forEach(el=>{const v=LIVE[el.dataset.live];if(v!=null)el.textContent=N(v)});
+ document.querySelectorAll('[data-live-alt]').forEach(el=>{const v=LIVE[el.dataset.liveAlt];if(v!=null){el.className='';el.innerHTML='คนเล่น <b>'+N(v)+'</b> <span class="mut">(สด)</span>'}});
+}
+async function load(){
+ const ids=Object.values(UID);let got=0;
+ for(let i=0;i<ids.length;i+=40){
+  try{const r=await fetch('https://games.roproxy.com/v1/games?universeIds='+ids.slice(i,i+40).join(','));
+   if(!r.ok)continue;const j=await r.json();
+   for(const g of (j.data||[])){const n=BY[g.id];if(n&&typeof g.playing==='number'){LIVE[n]=g.playing;got++}}}catch(e){}
+ }
+ if(got){ok=true;$('livenote').innerHTML='จำนวนคนเล่นตอนนี้ดึงสดจาก Roblox เมื่อ <b>'+hm()+' น.</b> (เวลาไทย) อัปเดตทุก 2 นาที · ช่อง 7 วันและค่าเฉลี่ยยังเป็นตัวเลขที่บันทึกไว้';paint()}
+ else if(!ok){$('livenote').textContent='ดึงจำนวนคนเล่นสดไม่ได้ตอนนี้ จึงแสดงตัวเลขที่บันทึกไว้ตามวันที่ด้านบน'}
+}
+load();setInterval(load,120000);
+const sid=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2));
+let tm=null,seq=0;
+async function omni(q,my){
+ const box=document.createElement('div');box.id='omni';box.innerHTML='<p class="sm mut">กำลังค้นใน Roblox…</p>';
+ const nm=$('nomatch');if(!nm)return;nm.after(box);
+ try{
+  const r=await fetch('https://apis.roproxy.com/search-api/omni-search?searchQuery='+encodeURIComponent(q)+'&sessionId='+sid);
+  if(!r.ok)throw 0;const j=await r.json();if(my!==seq||!document.body.contains(box))return;
+  const gs=(j.searchResults||[]).filter(x=>x.contentGroupType==='Game').flatMap(x=>x.contents||[]).filter(x=>x.rootPlaceId).slice(0,6);
+  box.innerHTML=gs.length?`<p class="sm" style="margin-top:12px">ผลค้นหาจาก Roblox ตอนนี้ (${hm()} น.)</p><ul class="items">${gs.map(g=>`<li><span><a href="https://www.roblox.com/games/${Number(g.rootPlaceId)}" target="_blank" rel="noopener">${E(g.name)}</a><span class="src">คนเล่นสด</span></span><span class="p">${N(g.playerCount||0)} คน</span></li>`).join('')}</ul><p class="note sm mut">แมพเหล่านี้มีแค่จำนวนคนเล่นสด ส่วนไอเท็มที่เทรด ราคา ตลาด กลุ่ม Facebook และการวิเคราะห์ มีเฉพาะแมพที่รวบรวมไว้ในรายการด้านบน</p>`
+   :'<p class="sm mut">Roblox ไม่พบแมพชื่อนี้</p>';
+ }catch(e){if(my===seq)box.innerHTML='<p class="sm mut">ค้นใน Roblox ไม่ได้ตอนนี้ ลองใหม่อีกครั้ง</p>'}
+}
+new MutationObserver(()=>{paint();const nm=$('nomatch');clearTimeout(tm);if(!nm||$('omni'))return;
+ const q=$('q').value.trim();if(q.length<2)return;const my=++seq;tm=setTimeout(()=>{if($('q').value.trim()===q)omni(q,my)},400)})
+ .observe($('qres'),{childList:true});
+})();
 </script>
 </body>
 </html>
