@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>live test</title></head><body><pre id="o"></pre><div id="im"></div><script>
+const o=document.getElementById('o');const L=s=>o.textContent+=s+"\n";
+const T=[
+ ["roblox-games","https://games.roblox.com/v1/games?universeIds=383310974"],
+ ["roblox-omni","https://apis.roblox.com/search-api/omni-search?searchQuery=adopt%20me&sessionId=1"],
+ ["roproxy-games","https://games.roproxy.com/v1/games?universeIds=383310974"],
+ ["roproxy-omni","https://apis.roproxy.com/search-api/omni-search?searchQuery=adopt%20me&sessionId=1"],
+ ["bloxism-badge-fetch","https://bloxism.com/api/badge/adopt-me"]
+];
+T.forEach(([n,u])=>{const c=new AbortController();setTimeout(()=>c.abort(),10000);
+fetch(u,{signal:c.signal}).then(r=>r.text()).then(t=>L(n+": OK "+t.slice(0,120).replace(/\s+/g,' '))).catch(e=>L(n+": FAIL "+e.name+" "+e.message))});
+["brookhaven","brookhaven-rp","jailbreak","da-hood","royale-high","rivals","sols-rng","zzzz-not-a-game"].forEach(s=>{const i=new Image();i.onload=()=>L("img "+s+": OK "+i.naturalWidth+"x"+i.naturalHeight);i.onerror=()=>L("img "+s+": ERR");i.src="https://bloxism.com/api/badge/"+s;document.getElementById('im').appendChild(i)});
+</script></body></html>
